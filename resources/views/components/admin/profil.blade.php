@@ -8,7 +8,7 @@
                  alt="Foto Profil">
             
             <!-- Judul -->
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Profil Diri</h1>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Profile</h1>
             
             <!-- Info Profil -->
             <div class="text-left space-y-4">

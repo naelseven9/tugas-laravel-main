@@ -22,7 +22,6 @@ return [
             'subject_id' => Subject::factory(), 
             'phone' => fake()->phoneNumber(),
             'address' => fake()->address(),
-            
         ];
     }
 }

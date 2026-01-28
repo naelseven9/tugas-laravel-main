@@ -49,7 +49,7 @@
                 <div class="flex justify-end gap-3">
                     <button type="button"
                         data-modal-hide="addTeacherModal"
-                        class="px-4 py-2 bg-gray-300 rounded-lg">
+                        class="px-4 py-2 bg-red-500 rounded-lg">
                         Cancel
                     </button>
 

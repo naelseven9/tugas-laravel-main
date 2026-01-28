@@ -18,10 +18,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Guardian::factory()->count(50)->create();
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
 
         Classroom::factory(4)
         ->hasStudents(5)
@@ -31,4 +27,5 @@ class DatabaseSeeder extends Seeder
         ->hasTeachers() 
         ->create();
     }
+    
 }

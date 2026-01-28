@@ -19,8 +19,8 @@ class GuardianFactory extends Factory
 return [
             'name' => fake()->name(),
             'job' => fake()->randomElement([
-                'Guru', 'Dokter', 'Programmer', 'Petani', 'Perawat',
-                'Animator', 'Pemandu Wisata', 'Desainer Grafis', 'Pelukis', 'Chef'
+            'Guru', 'Dokter', 'Programmer', 'Petani', 'Perawat',
+            'Animator', 'Pemandu Wisata', 'Desainer Grafis', 'Pelukis', 'Chef'
         ]),
             'email' => fake()->unique()->safeEmail(),
             'address' => fake()->address(),

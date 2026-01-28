@@ -8,9 +8,21 @@ use Illuminate\Http\Request;
 
 class AdminClassroomController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $classroom = Classroom::all();
+        $search = $request->search;
+
+        $classroom = Classroom::with('students')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhereHas('students', function ($studentQuery) use ($search) {
+                          $studentQuery->where('name', 'like', "%{$search}%");
+                      });
+                });
+            })
+            ->paginate(10)
+            ->withQueryString();
 
         return view('Admin.classroom.classroom', [
             'title' => 'Classroom List',
@@ -35,7 +47,8 @@ class AdminClassroomController extends Controller
             'name' => $request->name
         ]);
 
-        return redirect()->route('admin.classroom.index')
+        return redirect()
+            ->route('admin.classroom.index')
             ->with('success', 'Classroom berhasil ditambahkan!');
     }
 }

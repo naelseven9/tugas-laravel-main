@@ -9,9 +9,19 @@ use Illuminate\Http\Request;
 
 class AdminTeacherController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $teachers = Teacher::with('subject')->get();
+        $query = Teacher::with('subject');
+
+        // SEARCH
+        if ($request->search) {
+            $query->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhereHas('subject', function ($q) use ($request) {
+                      $q->where('name', 'like', '%' . $request->search . '%');
+                  });
+        }
+
+        $teachers = $query->paginate(2)->withQueryString();
         $subjects = Subject::all();
 
         return view('Admin.teacher.teacher', [
@@ -43,7 +53,8 @@ class AdminTeacherController extends Controller
             'subject_id' => $subject->id,
         ]);
 
-        return redirect()->back()->with('success', 'Teacher dan Subject berhasil ditambahkan!');
+        return redirect()->route('admin.teacher.index')
+            ->with('success', 'Teacher dan Subject berhasil ditambahkan!');
     }
 
     public function update(Request $request, Teacher $teacher)
@@ -67,12 +78,15 @@ class AdminTeacherController extends Controller
             'description' => $request->subject_description,
         ]);
 
-        return redirect()->back()->with('success', 'Teacher & Subject berhasil diperbarui!');
+        return redirect()->route('admin.teacher.index')
+            ->with('success', 'Teacher & Subject berhasil diperbarui!');
     }
 
     public function destroy(Teacher $teacher)
     {
         $teacher->delete();
-        return redirect()->back()->with('success', 'Teacher berhasil dihapus!');
+
+        return redirect()->route('admin.teacher.index')
+            ->with('success', 'Teacher berhasil dihapus!');
     }
 }

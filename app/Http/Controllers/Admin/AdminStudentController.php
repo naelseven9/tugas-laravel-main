@@ -9,9 +9,24 @@ use App\Models\Classroom;
 
 class AdminStudentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $students = Student::with('classroom')->paginate(5);
+        $search = $request->search;
+
+        $students = Student::with('classroom')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%")
+                      ->orWhere('address', 'like', "%{$search}%")
+                      ->orWhereHas('classroom', function ($classQuery) use ($search) {
+                          $classQuery->where('name', 'like', "%{$search}%");
+                      });
+                });
+            })
+            ->paginate(10)
+            ->withQueryString(); // biar pagination bawa search
+
         $classrooms = Classroom::all();
 
         return view('admin.students.student', [
@@ -32,7 +47,9 @@ class AdminStudentController extends Controller
 
         Student::create($validated);
 
-        return redirect()->route('admin.student.index')->with('success', 'Student berhasil ditambahkan!');
+        return redirect()
+            ->route('admin.student.index')
+            ->with('success', 'Student berhasil ditambahkan!');
     }
 
     public function update(Request $request, Student $student)
@@ -46,13 +63,17 @@ class AdminStudentController extends Controller
 
         $student->update($validated);
 
-        return redirect()->route('admin.student.index')->with('success', 'Student berhasil diperbarui!');
+        return redirect()
+            ->route('admin.student.index')
+            ->with('success', 'Student berhasil diperbarui!');
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
 
-        return redirect()->route('admin.student.index')->with('success', 'Student berhasil dihapus!');
+        return redirect()
+            ->route('admin.student.index')
+            ->with('success', 'Student berhasil dihapus!');
     }
 }

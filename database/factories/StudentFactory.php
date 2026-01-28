@@ -18,10 +18,10 @@ class StudentFactory extends Factory
     public function definition(): array
     {
 return [
-            'name' => fake()->name(),
+        'name' => fake()->name(),
         'classroom_id' => Classroom::factory(),
-            'email' => fake()->unique()->safeEmail(),
-            'address' => fake()->address(),
+        'email' => fake()->unique()->safeEmail(),
+        'address' => fake()->address(),
         ];
     }
 }

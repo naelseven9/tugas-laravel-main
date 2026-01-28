@@ -8,10 +8,17 @@ use Illuminate\Http\Request;
 
 class AdminGuardianController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $guardian = Guardian::paginate(10);
+        $search = $request->search;
 
+        $guardian = Guardian::when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%")
+                      ->orWhere('job', 'like', "%{$search}%");
+            })
+            ->paginate(10)
+            ->withQueryString();
 
         return view('Admin.guardian.guardian', [
             'title' => 'Guardian List',
@@ -30,7 +37,9 @@ class AdminGuardianController extends Controller
 
         Guardian::create($request->all());
 
-        return redirect()->route('admin.guardian.index')->with('success', 'Guardian added successfully!');
+        return redirect()
+            ->route('admin.guardian.index')
+            ->with('success', 'Guardian added successfully!');
     }
 
     public function update(Request $request, Guardian $guardian)
@@ -44,13 +53,17 @@ class AdminGuardianController extends Controller
 
         $guardian->update($request->all());
 
-        return redirect()->route('admin.guardian.index')->with('success', 'Guardian updated successfully!');
+        return redirect()
+            ->route('admin.guardian.index')
+            ->with('success', 'Guardian updated successfully!');
     }
 
     public function destroy(Guardian $guardian)
     {
         $guardian->delete();
 
-        return redirect()->route('admin.guardian.index')->with('success', 'Guardian deleted successfully!');
+        return redirect()
+            ->route('admin.guardian.index')
+            ->with('success', 'Guardian deleted successfully!');
     }
 }

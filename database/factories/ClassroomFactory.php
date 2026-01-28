@@ -18,7 +18,7 @@ class ClassroomFactory extends Factory
     {
         return [
            'name' => fake()->unique()->randomElement([
-                '10 PPLG 1', '10 PPLG 2', '11 PPLG 1', '11 PPLG 2'
+           '10 PPLG 1', '10 PPLG 2', '11 PPLG 1', '11 PPLG 2'
         ]),
         ];
     }

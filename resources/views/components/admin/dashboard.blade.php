@@ -1,5 +1,4 @@
 <x-admin.layout>
-    {{-- Container utama dengan jarak atas biar tulisan tidak kepotong --}}
     <div class="pt-16 sm:pt-20">
 
         {{-- Card Welcome --}}

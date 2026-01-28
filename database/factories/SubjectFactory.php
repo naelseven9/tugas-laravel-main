@@ -18,7 +18,7 @@ class SubjectFactory extends Factory
     {
         return [
            'name' => fake()->unique()->randomElement([
-                'MobileDevelopment', 'WebDevelopment', 'Iot', 'GameDevelopment', 'DesktopDevelopment'
+           'MobileDevelopment', 'WebDevelopment', 'Iot', 'GameDevelopment', 'DesktopDevelopment'
         ]),
         'description' => fake()->sentence(1,20),
         ];
